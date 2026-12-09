@@ -12,4 +12,4 @@ Add a new project to the portfolio using: $ARGUMENTS
 3. Write the case study only from what the repo actually shows. If something is unclear, ask me instead of inventing it.
 4. If there is no screenshot URL, ask me for one.
 5. Run npm run lint and npm run build.
-6. Show me the new entry, then commit it as "feat: add <project name> project". Do not push.
+6. Show me the new entry and WAIT for my approval before committing.

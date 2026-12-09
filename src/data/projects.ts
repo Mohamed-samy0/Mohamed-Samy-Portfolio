@@ -17,6 +17,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "prostore.tsx",
+    category: "e-commerce",
+    title: "ProStore",
+    description:
+      "A full-stack e-commerce platform and back-office built with the Next.js 16 App Router, covering the whole loop from browsing and checkout to fulfilment, reviews and an admin dashboard.",
+    tags: ["Next.js 16", "TypeScript", "Prisma", "Neon", "Auth.js", "Stripe", "PayPal"],
+    demo: "https://prostore.mohamedsamy.engineer/",
+    github: "https://github.com/Mohamed-samy0/prostore",
+    image: "/projects/prostore.png",
+    caseStudy: {
+      challenge:
+        "Building an end-to-end commerce system rather than a static template: persistent guest carts that merge into the user's cart on sign-in, a multi-step checkout with multiple payment providers (PayPal, Stripe, Cash on Delivery), and an admin dashboard to manage products, orders and users.",
+      architecture:
+        "Built on the Next.js 16 App Router, with Server Actions handling every mutation instead of a separate REST layer, and API routes kept only for NextAuth, Stripe webhooks and UploadThing. Route groups separate the storefront, auth, user area and admin. Prisma 7 models the commerce domain over Neon PostgreSQL with precise Decimal types for money, Auth.js v5 handles credentials auth, and a proxy.ts guards protected routes and issues the guest cart cookie. Forms are validated end-to-end with React Hook Form and Zod, and receipts go out through Resend with React Email.",
+      learnings:
+        "Keeping mutations in colocated Server Actions removes the need for a hand-written API layer, and confirming Stripe payments through webhooks is more reliable than trusting the client. Modelling money as Decimal and validating with Zod on both sides keeps the checkout flow predictable.",
+    },
+  },
+  {
     slug: "nextstore.tsx",
     category: "e-commerce",
     title: "NextStore Platform",

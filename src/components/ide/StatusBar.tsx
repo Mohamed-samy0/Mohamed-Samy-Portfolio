@@ -14,7 +14,7 @@ export function StatusBar() {
         </a>
         {" · "}
         <a
-          href="https://www.linkedin.com/in/mohamedsamy42302"
+          href="https://www.linkedin.com/in/devmohamedsamy/"
           target="_blank"
           rel="noreferrer"
           className="hover:underline"

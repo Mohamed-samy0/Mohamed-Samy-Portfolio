@@ -80,7 +80,9 @@ export function IdeShell() {
             </div>
 
             <main className="min-h-0 flex-1 overflow-y-auto">
-              <AnimatePresence mode="wait">
+              {/* initial={false}: the server-rendered view is visible at once instead of waiting for
+                  hydration to fade it in (it was the LCP element); file switches still animate. */}
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={active}
                   initial={{ opacity: 0, y: 6 }}

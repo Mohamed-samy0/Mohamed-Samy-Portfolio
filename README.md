@@ -23,9 +23,7 @@
 
 <br/>
 
-![TypeScript](https://img.shields.io/badge/TypeScript-96.3%25-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-3.2%25-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-0.5%25-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Top language](https://img.shields.io/github/languages/top/Mohamed-samy0/Mohamed-Samy-Portfolio?style=flat-square&logo=typescript&logoColor=white)
 
 </div>
 
@@ -59,7 +57,7 @@ A developer portfolio built as an IDE: browse projects in a file explorer, open 
 
 Lighthouse (mobile): **98** Performance · **100** Accessibility · **100** Best Practices · **100** SEO
 
-![Lighthouse mobile scores](public/lighthouse.png)
+![Lighthouse mobile scores](public/lighthouse.jpg)
 
 - **Lazy-loaded views**: the GitHub calendar, the contact form and the command palette are split into their own chunks and load on demand.
 - **Self-hosted fonts**: Space Grotesk, Plus Jakarta Sans and JetBrains Mono come from `@fontsource-variable`, with the body font preloaded. No Google Fonts request.

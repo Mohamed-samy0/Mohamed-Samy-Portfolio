@@ -12,7 +12,7 @@
 
 <br/>
 
-**`Full-Stack Developer · UI Craftsman · Problem Solver`**
+**`Front-End Engineer · React & Next.js`**
 
 <br/>
 
@@ -24,6 +24,15 @@
 <br/>
 
 ![Top language](https://img.shields.io/github/languages/top/Mohamed-samy0/Mohamed-Samy-Portfolio?style=flat-square&logo=typescript&logoColor=white)
+
+<br/>
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-mohamedsamy.engineer-FF7A3D?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mohamedsamy.engineer/)
+
+![Lighthouse Performance](https://img.shields.io/badge/Performance-98-brightgreen?style=flat-square&logo=lighthouse&logoColor=white)
+![Lighthouse Accessibility](https://img.shields.io/badge/Accessibility-100-brightgreen?style=flat-square&logo=lighthouse&logoColor=white)
+![Lighthouse Best Practices](https://img.shields.io/badge/Best_Practices-100-brightgreen?style=flat-square&logo=lighthouse&logoColor=white)
+![Lighthouse SEO](https://img.shields.io/badge/SEO-100-brightgreen?style=flat-square&logo=lighthouse&logoColor=white)
 
 </div>
 
@@ -50,6 +59,18 @@ A developer portfolio built as an IDE: browse projects in a file explorer, open 
 | ![Project view](docs/screenshots/project.webp) | ![Command palette](docs/screenshots/palette.webp) |
 
 <p align="center"><img src="docs/screenshots/mobile.webp" alt="Mobile layout" width="300" /></p>
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Keys               | Action                                                |
+| ------------------ | ----------------------------------------------------- |
+| `Ctrl`/`Cmd` + `K` | Open or close Go to file                              |
+| `↑` / `↓`          | Move between files in the explorer                    |
+| `Home` / `End`     | Jump to the first / last file                         |
+| `←` / `→`          | Collapse / expand `projects/`, or move between levels |
+| `Enter` / `Space`  | Open the focused file                                 |
 
 ---
 
@@ -115,16 +136,6 @@ src/
 └── styles.css                # Tailwind v4 theme tokens
 public/                       # CV, project screenshots, robots.txt, generated sitemap.xml
 ```
-
----
-
-## 🤖 Built with Claude Code
-
-The repo includes the setup used to work on it with [Claude Code](https://claude.com/claude-code):
-
-- **[`CLAUDE.md`](CLAUDE.md)**: commands, architecture and conventions (how files are registered, how the sitemap is generated, what not to edit).
-- **[`.claude/skills/add-project`](.claude/skills/add-project/SKILL.md)**: `/add-project <github-repo-url> [live-demo-url]` reads a repo, adds the project to `src/data/projects.ts` from what the repo shows, runs lint and build, and waits for approval before committing.
-- **[`.claude/hooks/prettier.mjs`](.claude/hooks/prettier.mjs)**: a `PostToolUse` hook (in `.claude/settings.json`) that runs the project's Prettier on every file Claude writes or edits.
 
 ---
 

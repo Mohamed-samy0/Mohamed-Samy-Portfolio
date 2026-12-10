@@ -31,158 +31,107 @@
 
 ---
 
-## ⚡ Overview
+A developer portfolio built as an IDE: browse projects in a file explorer, open them in tabs and run commands from a terminal.
 
-> A **production-grade personal portfolio** built with cutting-edge web technologies — designed to be fast, animated, and visually unforgettable.
+<a href="https://mohamedsamy.engineer/"><img src="docs/screenshots/readme.webp" alt="Portfolio README view: explorer, editor and terminal" /></a>
 
-This isn't just a portfolio. It's a **living demo** of what I can build: performant React apps with fluid animations, server-side rendering, type-safe architecture, and seamless deployment to the edge.
-
----
-
-## 🛠️ Tech Stack
-
-### Core Framework
-
-| Technology | Role |
-|---|---|
-| **React 19** | UI library with concurrent features |
-| **TanStack Start** | Full-stack React framework (SSR + file-based routing) |
-| **TypeScript** | End-to-end type safety |
-| **Vite 7** | Lightning-fast build tool |
-
-### Styling & UI
-
-| Technology | Role |
-|---|---|
-| **Tailwind CSS v4** | Utility-first styling engine |
-| **shadcn/ui** | Beautifully designed component primitives |
-| **Radix UI** | Accessible, unstyled component foundation |
-| **Framer Motion** | Production-ready animations & transitions |
-| **tw-animate-css** | Extended animation utilities |
-
-### Data & State
-
-| Technology | Role |
-|---|---|
-| **TanStack Query v5** | Async state management & data fetching |
-| **TanStack Router** | Type-safe, file-based routing |
-| **React Hook Form** | Performant form management |
-| **Zod** | Schema validation |
-
-### Deployment & Tooling
-
-| Technology | Role |
-|---|---|
-| **Cloudflare Pages** | Edge deployment — global, instant, free |
-| **Bun** | Fast JavaScript runtime & package manager |
-| **Prettier** | Code formatting |
-| **ESLint** | Code quality enforcement |
+**Live: [mohamedsamy.engineer](https://mohamedsamy.engineer/)**
 
 ---
 
 ## ✨ Features
 
-- 🚀 **Server-Side Rendered** — fast first paint, great SEO
-- 🎨 **Animated UI** — smooth transitions powered by Framer Motion
-- 🌐 **Edge Deployed** — served globally via Cloudflare's CDN
-- 📱 **Fully Responsive** — pixel-perfect on every device
-- ♿ **Accessible** — built on Radix UI primitives with ARIA standards
-- 🌙 **Dark / Light Mode** — system-aware theming
-- 📊 **GitHub Activity** — live contribution calendar via `react-github-calendar`
-- ⚡ **Type Safe** — strict TypeScript throughout the entire codebase
+- **File explorer with keyboard navigation**: an accessible tree. `↑`/`↓` move, `Home`/`End` jump, `→`/`←` expand and collapse `projects/`, `Enter`/`Space` open the focused file.
+- **Clickable terminal**: commands like `cat stack.json`, `ls projects/` and `./contact.sh` open the matching file, and the prompt shows the last command run.
+- **Ctrl/Cmd+K go to file**: a command palette that searches every file and also links the CV.
+- **Deep links**: the open file lives in the URL, e.g. [`/?file=prostore.tsx`](https://mohamedsamy.engineer/?file=prostore.tsx). Unknown files fall back to `README.md`.
+- **Mobile layout**: the explorer stacks above the editor on small screens.
+
+| Project view (`?file=prostore.tsx`)            | Go to file (Ctrl+K)                               |
+| ---------------------------------------------- | ------------------------------------------------- |
+| ![Project view](docs/screenshots/project.webp) | ![Command palette](docs/screenshots/palette.webp) |
+
+<p align="center"><img src="docs/screenshots/mobile.webp" alt="Mobile layout" width="300" /></p>
+
+---
+
+## ⚡ Performance
+
+Lighthouse (mobile): **98** Performance · **100** Accessibility · **100** Best Practices · **100** SEO
+
+![Lighthouse mobile scores](public/lighthouse.png)
+
+- **Lazy-loaded views**: the GitHub calendar, the contact form and the command palette are split into their own chunks and load on demand.
+- **Self-hosted fonts**: Space Grotesk, Plus Jakarta Sans and JetBrains Mono come from `@fontsource-variable`, with the body font preloaded. No Google Fonts request.
+- **No entry animation on first paint**: the first view renders immediately; animations only run when switching files.
+- **Client-only GitHub calendar**: rendered only in the browser, with a same-size placeholder on the server, so there is no hydration mismatch and no layout shift.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology             | Role                        |
+| ---------------------- | --------------------------- |
+| **TanStack Start**     | SSR and file-based routing  |
+| **React 19**           | UI                          |
+| **Tailwind CSS v4**    | Styling (dark only)         |
+| **Framer Motion**      | View transitions            |
+| **Cloudflare Workers** | Hosting and SSR at the edge |
+
+Also: TypeScript, Vite, shadcn/ui (`cmdk` for the palette), Zod, `react-github-calendar` and Web3Forms for the contact form.
+
+---
+
+## 🚀 Running Locally
+
+```bash
+git clone https://github.com/Mohamed-samy0/Mohamed-Samy-Portfolio.git
+cd Mohamed-Samy-Portfolio
+npm install
+npm run dev
+```
+
+| Script            | Description                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `npm run dev`     | Vite dev server                                                                           |
+| `npm run build`   | Production build                                                                          |
+| `npm run preview` | Serve the built Worker with Wrangler on http://localhost:8787 (run `npm run build` first) |
+| `npm run lint`    | ESLint                                                                                    |
+| `npm run format`  | Prettier                                                                                  |
 
 ---
 
 ## 🗂️ Project Structure
 
 ```
-Mohamed-Samy-Portfolio/
-├── public/                 # Static assets (favicon, images, etc.)
-├── src/
-│   ├── routes/             # File-based routing (TanStack Router)
-│   │   ├── __root.tsx      # Root layout & providers
-│   │   └── index.tsx       # Home page
-│   ├── components/         # Reusable UI components
-│   │   ├── ui/             # shadcn/ui primitives
-│   │   └── sections/       # Portfolio sections (Hero, About, Projects…)
-│   ├── hooks/              # Custom React hooks
-│   ├── lib/                # Utilities & helpers
-│   └── styles/             # Global CSS & Tailwind config
-├── .prettierrc             # Formatting rules
-├── vite.config.ts          # Vite + Cloudflare plugin config
-├── wrangler.jsonc          # Cloudflare Workers/Pages config
-└── tsconfig.json           # TypeScript configuration
+src/
+├── routes/index.tsx          # The only route: SEO meta, validates ?file=
+├── components/ide/
+│   ├── IdeShell.tsx          # Layout, ?file= state, Ctrl+K shortcut
+│   ├── Explorer.tsx          # File tree with keyboard navigation
+│   ├── Terminal.tsx          # Clickable commands
+│   ├── CommandPalette.tsx    # Go to file
+│   ├── files.ts              # File ids, paths and terminal commands
+│   └── views/                # One component per file
+├── data/projects.ts          # Project case studies
+└── styles.css                # Tailwind v4 theme tokens
+public/                       # CV, project screenshots, robots.txt, generated sitemap.xml
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🤖 Built with Claude Code
 
-### Prerequisites
+The repo includes the setup used to work on it with [Claude Code](https://claude.com/claude-code):
 
-- [Bun](https://bun.sh) ≥ 1.0 (recommended) **or** Node.js ≥ 18
-- Git
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/Mohamed-samy0/Mohamed-Samy-Portfolio.git
-cd Mohamed-Samy-Portfolio
-
-# Install dependencies (with Bun)
-bun install
-
-# Start the dev server
-bun dev
-```
-
-> The app will be available at **http://localhost:5173**
-
-### Build for Production
-
-```bash
-# Standard build
-bun run build
-
-# Preview the production build locally
-bun run preview
-```
-
-### Deploy to Cloudflare Pages
-
-```bash
-# Deploy via Wrangler CLI
-bunx wrangler pages deploy dist
-```
+- **[`CLAUDE.md`](CLAUDE.md)**: commands, architecture and conventions (how files are registered, how the sitemap is generated, what not to edit).
+- **[`.claude/skills/add-project`](.claude/skills/add-project/SKILL.md)**: `/add-project <github-repo-url> [live-demo-url]` reads a repo, adds the project to `src/data/projects.ts` from what the repo shows, runs lint and build, and waits for approval before committing.
+- **[`.claude/hooks/prettier.mjs`](.claude/hooks/prettier.mjs)**: a `PostToolUse` hook (in `.claude/settings.json`) that runs the project's Prettier on every file Claude writes or edits.
 
 ---
-
-## 🧪 Available Scripts
-
-| Script | Description |
-|---|---|
-| `bun dev` | Start development server |
-| `bun run build` | Build for production |
-| `bun run build:dev` | Build in development mode |
-| `bun run preview` | Preview production build |
-| `bun run lint` | Run ESLint |
-| `bun run format` | Format code with Prettier |
-
----
-
-## 🌐 Deployment
-
-This portfolio is deployed on **Cloudflare Pages** — leveraging the Cloudflare plugin for Vite for edge-optimized SSR. Every push to `main` triggers an automatic deployment.
-
-```
-Production URL → (https://mohamed-samy.mohamed0.workers.dev/)
-```
 
 <div align="center">
 
 **Designed & built by Mohamed Samy**
-
-*If you found this helpful, consider leaving a ⭐*
 
 </div>

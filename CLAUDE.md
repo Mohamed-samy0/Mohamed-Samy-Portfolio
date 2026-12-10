@@ -8,7 +8,7 @@ Both `bun.lock` and `package-lock.json` exist; `npm run <script>` works.
 
 - `npm run dev`: Vite dev server
 - `npm run build` / `npm run build:dev`: production / development build
-- `npm run preview`: preview the build
+- `npm run preview`: serve the built Worker locally with wrangler on http://localhost:8787 (run `npm run build` first; `vite preview` can't serve the Cloudflare build)
 - `npm run lint`: ESLint (`eslint .`)
 - `npm run format`: Prettier (`prettier --write .`)
 

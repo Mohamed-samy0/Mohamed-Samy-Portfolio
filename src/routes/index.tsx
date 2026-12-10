@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { IdeShell } from "@/components/ide/IdeShell";
 import { isFileId } from "@/components/ide/files";
+import bodyFontUrl from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
 
 const SITE_URL = "https://mohamedsamy.engineer/";
 const OG_IMAGE = "https://mohamedsamy.engineer/og-image.png";
@@ -50,11 +51,13 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Body font; the display and mono faces load from styles.css as they're needed.
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
+        rel: "preload",
+        href: bodyFontUrl,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
     ],
   }),

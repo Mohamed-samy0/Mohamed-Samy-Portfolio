@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download } from "lucide-react";
@@ -7,12 +7,19 @@ import { Explorer } from "./Explorer";
 import { StatusBar } from "./StatusBar";
 import { Terminal } from "./Terminal";
 import { DEFAULT_FILE, fileCommand, filePath, isProjectFile, type FileId } from "./files";
-import { ActivityView } from "./views/ActivityView";
-import { ContactView } from "./views/ContactView";
 import { PrinciplesView } from "./views/PrinciplesView";
 import { ProjectView } from "./views/ProjectView";
 import { ReadmeView } from "./views/ReadmeView";
 import { StackView } from "./views/StackView";
+
+// Not on the first view: the GitHub calendar and the zod-validated contact form load in their own
+// chunks when their file opens. A direct ?file= load still server-renders them.
+const ActivityView = lazy(() =>
+  import("./views/ActivityView").then((m) => ({ default: m.ActivityView })),
+);
+const ContactView = lazy(() =>
+  import("./views/ContactView").then((m) => ({ default: m.ContactView })),
+);
 
 export function IdeShell() {
   const { file } = useSearch({ from: "/" });
@@ -90,7 +97,9 @@ export function IdeShell() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.15 }}
                 >
-                  {renderView(active, open)}
+                  <Suspense fallback={<div className="min-h-[300px]" />}>
+                    {renderView(active, open)}
+                  </Suspense>
                 </motion.div>
               </AnimatePresence>
             </main>

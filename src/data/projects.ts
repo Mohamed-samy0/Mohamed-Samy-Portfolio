@@ -25,7 +25,7 @@ export const projects: Project[] = [
     tags: ["Next.js 16", "TypeScript", "Prisma", "Neon", "Auth.js", "Stripe", "PayPal"],
     demo: "https://prostore.mohamedsamy.engineer/",
     github: "https://github.com/Mohamed-samy0/prostore",
-    image: "/projects/prostore.png",
+    image: "/projects/prostore.webp",
     caseStudy: {
       challenge:
         "Building an end-to-end commerce system rather than a static template: persistent guest carts that merge into the user's cart on sign-in, a multi-step checkout with multiple payment providers (PayPal, Stripe, Cash on Delivery), and an admin dashboard to manage products, orders and users.",

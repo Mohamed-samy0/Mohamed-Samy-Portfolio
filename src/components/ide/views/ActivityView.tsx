@@ -1,3 +1,4 @@
+import { ClientOnly } from "@tanstack/react-router";
 import { GitHubCalendar } from "react-github-calendar";
 
 const GITHUB_USERNAME = "Mohamed-samy0";
@@ -14,14 +15,19 @@ export function ActivityView() {
       </p>
       <div className="overflow-x-auto rounded-xl border border-border bg-card p-5">
         <div className="min-w-[700px] flex justify-center">
-          <GitHubCalendar
-            username={GITHUB_USERNAME}
-            theme={theme}
-            colorScheme="dark"
-            blockSize={13}
-            blockMargin={4}
-            fontSize={12}
-          />
+          {/* The calendar's server and client markup differ (React error #418 on a direct
+              ?file=activity.log load), so render it only after hydration. The placeholder
+              matches the rendered calendar (788x178 with these block/font sizes) so nothing shifts. */}
+          <ClientOnly fallback={<div aria-hidden className="h-[178px] w-[788px] max-w-full" />}>
+            <GitHubCalendar
+              username={GITHUB_USERNAME}
+              theme={theme}
+              colorScheme="dark"
+              blockSize={13}
+              blockMargin={4}
+              fontSize={12}
+            />
+          </ClientOnly>
         </div>
       </div>
       <p className="mt-5 font-mono text-xs text-muted-foreground">

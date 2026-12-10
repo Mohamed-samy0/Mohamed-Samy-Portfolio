@@ -1,8 +1,7 @@
-import { lazy, Suspense, useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download } from "lucide-react";
-import { CommandPalette } from "./CommandPalette";
 import { Explorer } from "./Explorer";
 import { StatusBar } from "./StatusBar";
 import { Terminal } from "./Terminal";
@@ -21,6 +20,11 @@ const ContactView = lazy(() =>
   import("./views/ContactView").then((m) => ({ default: m.ContactView })),
 );
 
+// The Ctrl/Cmd+K palette (cmdk + Radix Dialog) loads the first time it opens; hovering or focusing
+// the title-bar button prefetches it.
+const loadPalette = () => import("./CommandPalette");
+const CommandPalette = lazy(() => loadPalette().then((m) => ({ default: m.CommandPalette })));
+
 export function IdeShell() {
   const { file } = useSearch({ from: "/" });
   const navigate = useNavigate({ from: "/" });
@@ -31,7 +35,26 @@ export function IdeShell() {
   const [typed, setTyped] = useState<{ file: FileId; command: string } | null>(null);
   const lastCommand = typed?.file === active ? typed.command : fileCommand(active);
 
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteOpen, setPaletteOpenState] = useState(false);
+  // Stays true after the first open so the dialog keeps its close animation and focus return.
+  const [paletteMounted, setPaletteMounted] = useState(false);
+  const setPaletteOpen = useCallback((next: boolean) => {
+    if (next) setPaletteMounted(true);
+    setPaletteOpenState(next);
+  }, []);
+
+  // Lives here rather than in CommandPalette so the shortcut works before that chunk has loaded.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteMounted(true);
+        setPaletteOpenState((o) => !o);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const open = useCallback(
     (id: FileId, command?: string) => {
@@ -57,6 +80,8 @@ export function IdeShell() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPaletteOpen(true)}
+              onPointerEnter={() => void loadPalette()}
+              onFocus={() => void loadPalette()}
               className="hidden sm:inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Go to file (Ctrl+K)"
             >
@@ -111,11 +136,15 @@ export function IdeShell() {
         <StatusBar />
       </div>
 
-      <CommandPalette
-        open={paletteOpen}
-        onOpenChange={setPaletteOpen}
-        onSelectFile={(id) => open(id)}
-      />
+      {paletteMounted && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={paletteOpen}
+            onOpenChange={setPaletteOpen}
+            onSelectFile={(id) => open(id)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

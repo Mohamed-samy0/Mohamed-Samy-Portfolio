@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { FileDown, Github, Mail } from "lucide-react";
 import {
   CommandDialog,
@@ -24,19 +23,8 @@ const FILE_ORDER: FileId[] = [
   ...STATIC_FILE_IDS.filter((f) => f !== "README.md"),
 ];
 
-/** "Go to file" palette (Ctrl/Cmd+K). */
+/** "Go to file" palette. IdeShell lazy-loads it and owns the Ctrl/Cmd+K shortcut. */
 export function CommandPalette({ open, onOpenChange, onSelectFile }: Props) {
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        onOpenChange(!open);
-      }
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onOpenChange]);
-
   function run(action: () => void) {
     onOpenChange(false);
     action();
